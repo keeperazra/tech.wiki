@@ -1,0 +1,1 @@
+OpnSense is a type of firewall based on the FreeBSD operating system. Unlike standard the Windows firewall, this means that it runs on it's own machine. Aside from configuring the interfaces, most configuration is done via GUI. A wide variety of configuration is possible, and the software itself is further extensible.
