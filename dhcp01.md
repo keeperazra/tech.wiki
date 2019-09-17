@@ -37,3 +37,18 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
 * `sudo systemctl (re)start dhcpd`
 * `sudo systemctl enable dhcpd` to run at startup
 * [[firewall-cmd|Commands#firewall-cmd]] `--add-service=dhcp --permanent` then reload
+
+## Changing max lease
+* Target: 1 hour default, 4 hour max
+* modify /etc/dhcp/dhcpd.conf
+```
+subnet 10.0.5.0 netmask 255.255.255.0 {
+    option routers 10.0.5.2;
+    option subnet-mask 255.255.255.0;
+    option domain-name "alex.local";
+    option domain-name-servers 10.0.5.5;
+    range 10.0.5.100 10.0.5.150;
+    max-lease-time 14400;
+    default-lease-time 3600;
+}
+```
