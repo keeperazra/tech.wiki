@@ -52,3 +52,8 @@ subnet 10.0.5.0 netmask 255.255.255.0 {
     default-lease-time 3600;
 }
 ```
+
+# Disable remote root
+* `sudo nano /etc/ssh/sshd_config`
+* Find the line `#PermitRootLogin yes`
+* Change it to `PermitRootLogin no`
