@@ -21,3 +21,19 @@ DOMAIN=alex.local
 * Relog to view changes.
 * `adduser -G wheel alex`
 * `passwd alex`
+
+# DHCP install and config
+* `sudo yum install dhcp`
+* modify /etc/dhcp/dhcpd.conf
+```
+subnet 10.0.5.0 netmask 255.255.255.0 {
+    option routers 10.0.5.2;
+    option subnet-mask 255.255.255.0;
+    option domain-name "alex.local";
+    option domain-name-servers 10.0.5.5;
+    range 10.0.5.100 10.0.5.150;
+}
+```
+* `sudo systemctl (re)start dhcpd`
+* `sudo systemctl enable dhcpd` to run at startup
+* [[firewall-cmd|Commands#firewall-cmd]] `--add-service=dhcp --permanent` then reload
