@@ -20,4 +20,4 @@
 ## Computer Policy
 * Create new policy under SYS255\Computers called "DisableLastLogin"
     * Only apply to Domain Computers
-* Edit policy and enable "Do not display last user name"
+* Edit policy and enable "Interactive logon: Do not display last signed-in"
