@@ -7,5 +7,5 @@
 * Edit policy
     * Under User Configuration > Preferences > Windows Settings > Drive Maps
     * Add drive map
-        * Location: \\fs01-alex\Sales
+        * Location: \\\fs01-alex\Sales
         * Drive Letter Use: S
