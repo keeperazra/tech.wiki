@@ -1,6 +1,6 @@
 * Do the cabling, as usual
 * login as root, `adduser -G wheel alex && passwd alex`
-* `hostnamectl set-hostname web01-alex`
+* hostnamectl set-hostname web01-alex
 * Disable remote ssh login.
 * configure /etc/sysconfig/network-scripts/ifcfg-ens192
 ```
