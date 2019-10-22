@@ -14,5 +14,15 @@ DOMAIN=alex.local
 ```
 * restart network daemon
 * Don't forget to do DNS.
-* Install httpd.
-* firewall-cmd add http and https, permanent, and reload.
+* yum install httpd
+* firewall-cmd configuration:
+    * firewall-cmd --add-service=http --permanent
+    * firewall-cmd --add-service=https --permanent
+    * firewall-cmd --reload
+* systemctl start httpd
+* Can edit /etc/httpd/conf.d/welcome.conf to disable the default welcome message.
+* Files for the httpd are located at /var/www/html.
+
+Adding to a windows domain
+* Add the packages realmd, samba, samba-common, oddjob, oddjob-mkhomedir, sssd
+* Then execute `realm join --user=alex.zimmerman-adm@alex.local alex.local`
