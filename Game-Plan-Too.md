@@ -33,6 +33,7 @@ DOMAIN=alex.local
 * firewall-cmd --add-service=http --permanent
 * firewall-cmd --add-service=https --permanent
 * firewall-cmd --reload
+* Edit /etc/httpd/conf.d/welcome.conf and comment out all the lines
 * systemctl start httpd
 * systemctl start mariadb
 * From wks, login as an admin and navigate to http://blog01-alex/mediawiki/
