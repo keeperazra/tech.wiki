@@ -25,6 +25,7 @@ Make sure there is only one network adapter set to be on the custom VMnet6. For 
 * Add a reverse lookup zone for 10.0.6.x and then update DNS records as necessary.
 
 # DHCP03
+These CentOS boxes have an odd issue with VMWare. You need to go into the settings, in options, under advanced, change Firmware type to BIOS. If this change is not made, the box will not boot.
 * Ensure one network adapter using VMnet6.
 * hostnamectl set-hostname dhcp03-alex
 * adduser -G wheel alex && passwd alex
