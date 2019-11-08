@@ -48,8 +48,9 @@ DOMAIN=alex.local
 * Move the downloaded LocalSettings.php file to C:\TempShare
 * Share the TempShare folder on the network, but only make it accessible to the owner.
 * On blog01, yum install samba-client
-* smbclient -W ALEX //wks02-alex/TempShare
+* smbclient -W ALEX -U alex.zimmerman-adm //wks02-alex/TempShare
 * get LocalSettings.php
 * exit
 * restorecon -r LocalSettings.php && chmod 644 LocalSettings.php
+* Make sure LocalSettings.php is inside the mediawiki directory.
 * MediaWiki should now be functional, but be sure to remove C:\TempShare from wks.
