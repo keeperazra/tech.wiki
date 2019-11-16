@@ -33,3 +33,14 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
 ## puppet
 * Edit /etc/sysconfig/puppetserver
     * JAVA_ARGS="-Xms1g -Xmx1g"  ; but do be sure to keep whatever else is in there
+* systemctl start puppetserver
+* systemctl enable puppetserver
+
+## db
+* yum install mariadb-server
+* mysql
+    * UPDATE mysql.user SET password=PASSWORD("REMOVED") WHERE user="root";
+    * DROP USER ""@"%";
+    * repeat the previous command for as long as there are blank entries in SELECT user FROM mysql.user;
+    * Add a user www-data, will update on how that was done later.
+* verify mysql users are properly secured.
