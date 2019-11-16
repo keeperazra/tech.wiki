@@ -1,0 +1,35 @@
+Installing a new server setup.
+
+# Servers
+* fw - opensense firewall, 10.0.7.2
+* puppet - puppet master and DNS, 10.0.7.5
+* db - master database server, 10.0.7.6
+* mw1 - mediawiki server, 10.0.7.7
+* mw2 - mediawiki server, 10.0.7.8
+* workstation - windows, 10.0.7.50
+These all need to be cabled onto the same vmware network (in this case, we're using vmnet7).
+
+## fw
+* Setup with one interface on bridged, and the other on vmnet7.
+* Configure firewall as normal.
+
+## DNS on puppet
+Puppet server is a crazy, as it functions as the DNS server. I would recommend 3+ GB of RAM and two processors with two cores each.  
+Start by setting up DNS
+* yum install bind bind-chroot bind-utils
+* ensure that the DNS lookup is going back to itself (`DNS1=10.0.7.5`)
+* [/etc/named.conf](https://github.com/keeperazra/tech/blob/master/puppet/named.conf)
+* [/var/named/alex.local.zone](https://github.com/keeperazra/tech/blob/master/puppet/alex.local.zone)
+* [/var/named/alex.local.rev](https://github.com/keeperazra/tech/blob/master/puppet/alex.local.rev)
+* systemctl start named
+* systemctl enable named
+Now, every other server can be configured to use 10.0.7.5 as their DNS server.
+
+## Installing puppet on all servers
+Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install puppetserver instead of puppet-agent
+* rpm -Uvh https://yum.puppet.com/puppet6-release-el-7.noarch.rpm
+* yum install puppet-agent
+
+## puppet
+* Edit /etc/sysconfig/puppetserver
+    * JAVA_ARGS="-Xms1g -Xmx1g"  ; but do be sure to keep whatever else is in there
