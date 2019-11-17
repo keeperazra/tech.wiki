@@ -23,6 +23,9 @@ Start by setting up DNS
 * [/var/named/alex.local.rev](https://github.com/keeperazra/tech/blob/master/puppet/alex.local.rev)
 * systemctl start named
 * systemctl enable named
+* firewall-cmd --add-port=53/udp --permanent
+* firewall-cmd --add-port=53/tcp --permanent  ; bug in curl libs does dns resolution over tcp
+* firewall-cmd --reload
 Now, every other server can be configured to use 10.0.7.5 as their DNS server.
 
 ## Installing puppet on all servers
@@ -33,14 +36,28 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
 ## puppet
 * Edit /etc/sysconfig/puppetserver
     * JAVA_ARGS="-Xms1g -Xmx1g"  ; but do be sure to keep whatever else is in there
+* Add `dns_alt_names = puppet.alex.local` to /etc/puppetlabs/puppet/puppet.conf
+* On all puppet agents add `server = puppet.alex.local` to the same file
 * systemctl start puppetserver
 * systemctl enable puppetserver
+* firewall-cmd --add-port=8140/tcp --permanent
+* firewall-cmd --reload
+* run `puppet resource service puppet ensure=running enable=true` on all puppet agents
+* puppetserver ca list
+* puppetserver ca sign --all
+* Then we need to actually do something with puppet.
 
 ## db
 * yum install mariadb-server
+* systemctl start mariadb
+* systemctl enable mariadb
 * mysql
     * UPDATE mysql.user SET password=PASSWORD("REMOVED") WHERE user="root";
     * DROP USER ""@"%";
-    * repeat the previous command for as long as there are blank entries in SELECT user FROM mysql.user;
-    * Add a user www-data, will update on how that was done later.
+    * repeat the previous command with whatever modifications are necessary for as long as there are blank entries in SELECT user FROM mysql.user;
+    * CREATE USER 'www-data'@'mw1.alex.local' IDENTIFIED BY "REMOVED";
+    * CREATE USER 'www-data'@'mw2.alex.local' IDENTIFIED BY "REMOVED";
+    * CREATE DATABASE wiki;
+    * GRANT ALL ON wiki.* TO 'www-data'@'mw1.alex.local';
+    * GRANT ALL ON wiki.* TO 'www-data'@'mw2.alex.local';
 * verify mysql users are properly secured.
