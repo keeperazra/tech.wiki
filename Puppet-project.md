@@ -61,3 +61,6 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
     * GRANT ALL ON wiki.* TO 'www-data'@'mw1.alex.local';
     * GRANT ALL ON wiki.* TO 'www-data'@'mw2.alex.local';
 * verify mysql users are properly secured.
+
+## mw*
+On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.
