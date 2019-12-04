@@ -67,7 +67,7 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
 On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.
 
 ## proxy
-Install httpd and add the following to the bottom of /etc/httpd/conf/httpd.conf:
+Install httpd and replace the bottom of [httpd.conf](https://github.com/keeperazra/tech/blob/master/puppet/httpd.conf):
 ```
 <Proxy balancer://mwservers>
     BalancerMember http://mw1.alex.local
