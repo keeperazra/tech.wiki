@@ -13,6 +13,7 @@ Installing a new server setup.
 * mw2 - mediawiki server, 10.0.7.8
 * workstation - windows, 10.0.7.50
 * proxy - httpd proxy, 10.0.7.9
+
 These all need to be cabled onto the same vmware network (in this case, we're using vmnet7).
 
 ## fw
