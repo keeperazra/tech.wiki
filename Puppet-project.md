@@ -30,7 +30,7 @@ Start by setting up DNS
 Now, every other server can be configured to use 10.0.7.5 as their DNS server.
 
 ## Installing puppet on all servers
-Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install puppetserver instead of puppet-agent
+Puppet should be installed on puppet, mw1, and mw2. For puppet, install puppetserver instead of puppet-agent
 * rpm -Uvh https://yum.puppet.com/puppet6-release-el-7.noarch.rpm
 * yum install puppet-agent
 
@@ -64,7 +64,7 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
 * verify mysql users are properly secured.
 
 ## mw*
-On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.
+~~On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.~~ Handled by puppet runs, will update with more info later.
 
 ## proxy
 Install httpd and replace the bottom of [httpd.conf](https://github.com/keeperazra/tech/blob/master/puppet/httpd.conf):
