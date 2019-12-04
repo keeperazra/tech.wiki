@@ -1,5 +1,10 @@
 Installing a new server setup.
 
+# TO DO
+1. Update puppet modules so that some resources (service restarts) use notify and refreshonly
+2. Push puppet modules to github to see and edit them easier
+3. Use hieradata to allow for proxy to use the httpd module but install its specific httpd.conf file.
+
 # Servers
 * fw - opensense firewall, 10.0.7.2
 * puppet - puppet master and DNS, 10.0.7.5
