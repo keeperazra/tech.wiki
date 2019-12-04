@@ -7,6 +7,7 @@ Installing a new server setup.
 * mw1 - mediawiki server, 10.0.7.7
 * mw2 - mediawiki server, 10.0.7.8
 * workstation - windows, 10.0.7.50
+* proxy - httpd proxy, 10.0.7.9
 These all need to be cabled onto the same vmware network (in this case, we're using vmnet7).
 
 ## fw
@@ -64,3 +65,16 @@ Puppet should be installed on puppet, db, mw1, and mw2. For puppet, install pupp
 
 ## mw*
 On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.
+
+## proxy
+Install httpd and add the following to the bottom of /etc/httpd/conf/httpd.conf:
+```
+<Proxy balancer://mwservers>
+    BalancerMember http://mw1.alex.local
+    BalancerMember http://mw2.alex.local
+    ProxySet lbmethod=bytraffic
+</Proxy>
+
+ProxyPass "/" "balancer://mwservers/"
+ProxyPassReverse "/" "balancer://mwservers/"
+```
