@@ -1,10 +1,5 @@
 Installing a new server setup.
 
-# TO DO
-1. Update puppet modules so that some resources (service restarts) use notify and refreshonly
-2. Push puppet modules to github to see and edit them easier
-3. Use hieradata to allow for proxy to use the httpd module but install its specific httpd.conf file.
-
 # Servers
 * fw - opensense firewall, 10.0.7.2
 * puppet - puppet master and DNS, 10.0.7.5
@@ -39,6 +34,7 @@ Now, every other server can be configured to use 10.0.7.5 as their DNS server.
 Puppet should be installed on puppet, mw1, and mw2. For puppet, install puppetserver instead of puppet-agent
 * rpm -Uvh https://yum.puppet.com/puppet6-release-el-7.noarch.rpm
 * yum install puppet-agent
+* You may then need to log back in before you can use the puppet commands.
 
 ## puppet
 * Edit /etc/sysconfig/puppetserver
@@ -52,7 +48,6 @@ Puppet should be installed on puppet, mw1, and mw2. For puppet, install puppetse
 * run `puppet resource service puppet ensure=running enable=true` on all puppet agents
 * puppetserver ca list
 * puppetserver ca sign --all
-* Then we need to actually do something with puppet.
 
 ## db
 * yum install mariadb-server
@@ -69,18 +64,5 @@ Puppet should be installed on puppet, mw1, and mw2. For puppet, install puppetse
     * GRANT ALL ON wiki.* TO 'www-data'@'mw2.alex.local';
 * verify mysql users are properly secured.
 
-## mw*
-~~On both mw servers, the command `setsebool -P httpd_can_network_connect 1` needs to be run in order to connect to the database. SELinux is annoying.~~ Handled by puppet runs, will update with more info later.
-
-## proxy
-Install httpd and replace the bottom of [httpd.conf](https://github.com/keeperazra/tech/blob/master/puppet/httpd.conf):
-```
-<Proxy balancer://mwservers>
-    BalancerMember http://mw1.alex.local
-    BalancerMember http://mw2.alex.local
-    ProxySet lbmethod=bytraffic
-</Proxy>
-
-ProxyPass "/" "balancer://mwservers/"
-ProxyPassReverse "/" "balancer://mwservers/"
-```
+## Using puppet
+Puppet currently works in this environment using the configuration of [this repository](https://github.com/keeperazra/puppet) as its production environment (/etc/puppetlabs/code/environments/production). All puppet agents, when run, will apply possible changes based on those modules. The two mw servers and the proxy server use the same module for something, but this module is setup to apply different configurations to the servers depending on their type (they use differing httpd.conf files). The mw servers pull their mw configuration from [this repository](https://github.com/keeperazra/mw).
