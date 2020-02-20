@@ -23,7 +23,7 @@ Webserver
 * firewall-cmd --add-service=https --permanent
 * firewall-cmd --reload
 * systemctl restart httpd
-* /etc/httpd/conf/httpd.conf
+* /etc/httpd/conf.d/rewrite.conf
 ```
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
