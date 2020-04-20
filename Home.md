@@ -7,3 +7,4 @@
 ## Miscellaneous
 * [[Commands]]
 * [Old tech](https://sites.google.com/mymail.champlain.edu/azimmermanknowledgebase/home)
+* [[Resizing CentOS]]
