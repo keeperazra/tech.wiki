@@ -3,6 +3,8 @@
 
 * [[SYS255]] - Fall 2019
 * [[SYS265]] - Spring 2020
+* Pending - Fall 2020
+* [[SEC350]] - Fall 2020
 
 ## Miscellaneous
 * [[Commands]]
