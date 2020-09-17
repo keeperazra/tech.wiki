@@ -6,6 +6,7 @@
 * [[NET330]] - Fall 2020
 * [[SEC350]] - Fall 2020
 * [[FOR240]] - Fall 2020
+* [[SEC335]] - Fall 2020
 
 ## Miscellaneous
 * [[Commands]]
